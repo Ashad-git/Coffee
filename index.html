@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Coffee Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .coffee-loader {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .coffee-cup {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .coffee-cup::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 25px;
+            border: 4px solid #fff;
+            border-left: none;
+            border-radius: 0 15px 15px 0;
+            right: -20px;
+            top: 10px;
+        }
+        
+        .coffee-steam {
+            position: absolute;
+            bottom: 60px;
+            left: 35px;
+            width: 30px;
+            height: 40px;
+        }
+        
+        .steam {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            animation: steam 2s infinite ease-in-out;
+        }
+        
+        .steam:nth-child(1) {
+            left: 5px;
+            animation-delay: 0s;
+        }
+        
+        .steam:nth-child(2) {
+            left: 15px;
+            animation-delay: 0.5s;
+        }
+        
+        .steam:nth-child(3) {
+            left: 25px;
+            animation-delay: 1s;
+        }
+        
+        @keyframes steam {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-30px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .loading-text {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .welcome-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #ff6b81;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: #5f27cd;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1s;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #ff6b81 0%, #ff9a9e 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(255, 107, 129, 0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1.5s;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 129, 0.4);
+        }
+        
+        /* Story Section */
+        .story-section {
+            display: none;
+            padding: 60px 0;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .story-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .story-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b81, #ff9a9e);
+        }
+        
+        .story-icon {
+            font-size: 2.5rem;
+            color: #ff6b81;
+            margin-bottom: 20px;
+        }
+        
+        .story-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #5f27cd;
+            margin-bottom: 15px;
+        }
+        
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        /* Invitation Section */
+        .invitation-section {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #5390f3 0%, #c2e9fb 100%);
+            border-radius: 20px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .invitation-section.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        
+        .coffee-animation {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .coffee-cup-large {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 0 0 30px 30px;
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .coffee-cup-large::before {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            border: 5px solid white;
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+            right: -30px;
+            top: 20px;
+        }
+        
+        .coffee-steam-large {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            width: 50px;
+            height: 50px;
+        }
+        
+        .steam-large {
+            position: absolute;
+            width: 5px;
+            height: 30px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            animation: steam 2s infinite ease-in-out;
+        }
+        
+        .steam-large:nth-child(1) {
+            left: 10px;
+            animation-delay: 0s;
+        }
+        
+        .steam-large:nth-child(2) {
+            left: 25px;
+            animation-delay: 0.5s;
+        }
+        
+        .steam-large:nth-child(3) {
+            left: 40px;
+            animation-delay: 1s;
+        }
+        
+        .invitation-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .invitation-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: white;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .invitation-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+        
+        .maybe-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .maybe-btn:hover {
+            background: white;
+            color: #a1c4fd;
+            transform: translateY(-5px);
+        }
+        
+        /* Floating Elements */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 107, 129, 0.7);
+            animation: float-up 10s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 3.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .story-title {
+                font-size: 2rem;
+            }
+            
+            .invitation-title {
+                font-size: 2.5rem;
+            }
+            
+            .invitation-text {
+                font-size: 1rem;
+            }
+            
+            .invitation-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="coffee-loader">
+            <div class="coffee-cup"></div>
+            <div class="coffee-steam">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+        </div>
+        <div class="loading-text">Preparing something special...</div>
+    </div>
+    
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <section class="welcome-section" id="welcomeSection">
+            <h1 class="welcome-title">A Special Invitation for Special Person</h1>
+            <p class="welcome-subtitle">Just for you</p>
+            <button class="start-btn" id="startBtn">Begin</button>
+        </section>
+        
+        <!-- Story Section -->
+        <section class="story-section" id="storySection">
+            <div class="story-card" id="card1">
+                <div class="story-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="story-title">A Thought</h2>
+                <p class="story-text">
+                    Every time we talk, I find myself smiling. There's something about your energy that brightens my day, 
+                    and I've been wanting to spend time with you.
+                </p>
+            </div>
+            
+            <div class="story-card" id="card2">
+                <div class="story-icon">
+                    <i class="fas fa-coffee"></i>
+                </div>
+                <h2 class="story-title">Permission</h2>
+                <p class="story-text">
+                    Please don’t take this message the wrong way. You’re free to choose without any pressure at all.
+                    If you prefer, you can come with your friend or sibling — whatever makes you feel at ease.
+                    Your comfort and feelings matter really to me — I’d never want to hurt them.
+                </p>
+            </div>
+            
+            <div class="story-card" id="card3">
+                <div class="story-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h2 class="story-title">An Invitation</h2>
+                <p class="story-text">
+                    Would you like to join me for coffee? I'd love to continue our conversation in person and 
+                    create a beautiful memory together.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Invitation Section -->
+        <section class="invitation-section" id="invitationSection">
+            <div class="coffee-animation">
+                <div class="coffee-cup-large"></div>
+                <div class="coffee-steam-large">
+                    <div class="steam-large"></div>
+                    <div class="steam-large"></div>
+                    <div class="steam-large"></div>
+                </div>
+            </div>
+            <h2 class="invitation-title">Coffee Please?</h2>
+            <p class="invitation-text">
+                I'd be honored if you'd join me for a coffee. 
+            </p>
+            <div class="invitation-buttons">
+                <a href="https://wa.me/9198627165?text=%20Sure%20I%20will" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Yes, I'd love to!
+                </a>
+                <button class="maybe-btn" id="maybeBtn">
+                    <i class="far fa-clock"></i> Maybe Another Time
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const loadingScreen = document.getElementById('loadingScreen');
+            const welcomeSection = document.getElementById('welcomeSection');
+            const startBtn = document.getElementById('startBtn');
+            const storySection = document.getElementById('storySection');
+            const invitationSection = document.getElementById('invitationSection');
+            const maybeBtn = document.getElementById('maybeBtn');
+            const floatingHearts = document.getElementById('floatingHearts');
+            
+            // Story cards
+            const card1 = document.getElementById('card1');
+            const card2 = document.getElementById('card2');
+            const card3 = document.getElementById('card3');
+            
+            // Hide loading screen after 3 seconds
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                createFloatingHearts();
+            }, 3000);
+            
+            // Start button click
+            startBtn.addEventListener('click', function() {
+                welcomeSection.style.display = 'none';
+                storySection.style.display = 'block';
+                
+                // Show story cards with delay
+                setTimeout(() => {
+                    card1.classList.add('active');
+                }, 300);
+                
+                setTimeout(() => {
+                    card2.classList.add('active');
+                }, 1300);
+                
+                setTimeout(() => {
+                    card3.classList.add('active');
+                }, 2300);
+                
+                // Show invitation section after last card
+                setTimeout(() => {
+                    invitationSection.classList.add('active');
+                }, 4000);
+            });
+            
+            // Maybe button click
+                const startMsg = ["Sure I will"]
+           
+            // Maybe button click
+                maybeBtn.addEventListener('click', function() {
+                // 1. DEFINE YOUR WHATSAPP NUMBER HERE (e.g., '123456789012')
+                const myWhatsAppNumber = '9198627165'; // Replace this!
+                
+                const messages = [
+                    "Thank you for the invitation! I'm a bit busy this week, but maybe we can plan for another time?",
+                ];
+                
+                const randomMessage = encodeURIComponent(messages[Math.floor(Math.random() * messages.length)]);
+                
+                // 2. USE THE NUMBER IN THE URL
+                window.open(`https://wa.me/${myWhatsAppNumber}?text=${randomMessage}`, '_blank');
+            });
+            
+            // Create floating hearts
+            function createFloatingHearts() {
+                setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                    heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+                    floatingHearts.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 8000);
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>
